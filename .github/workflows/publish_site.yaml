@@ -8,6 +8,7 @@ on:
       - docs/**
       - bes_theme/**
       - mkdocs.yml
+      - .github/**
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -33,7 +34,7 @@ jobs:
         run: echo "::set-output name=dir::$(pip cache dir)"
 
       - name: Cache dependencies
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: ${{ steps.pip-cache.outputs.dir }}
           key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
@@ -50,4 +51,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
+          
   
